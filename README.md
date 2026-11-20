@@ -7,7 +7,7 @@ This repository gives developers and AI-agent builders a practical starting poin
 for its live, read-only API: the published OpenAPI description, runnable examples,
 and guidance on interpreting the results.
 
-**No API key. No sign-up. GET requests only.**
+**No API key. No sign-up. Read-only access through JSON, agent-readable pages and a hosted MCP server.**
 
 ## Try a real search
 
@@ -23,6 +23,21 @@ Or [open the same search as an agent-readable page](https://tatseek.com/for-ai-a
 The response includes `understood`, `counts`, `tattoos`, `artists`, `studios` and
 `guides`. Keep each result's `url`: it takes people to the original TatSeek record.
 Check `understood.dropped` before describing a result as an exact match.
+
+## Connect through MCP
+
+TatSeek also provides a hosted Streamable HTTP MCP server at `https://tatseek.com/mcp`.
+In Claude Code, the published setup command is:
+
+```sh
+claude mcp add --transport http tatseek https://tatseek.com/mcp
+```
+
+[Read the MCP guide](MCP-GUIDE.md) for the 13 discovered tools, small requests,
+evidence checks and citation workflows.
+
+For an example of how to document your own site for AI assistants, read
+[Designing a useful For Agents page](AGENT-READY-PAGES.md).
 
 ## Run an example
 
@@ -67,6 +82,8 @@ your use case.
 
 | Resource | Purpose |
 |---|---|
+| [AGENT-READY-PAGES.md](AGENT-READY-PAGES.md) | Case study and reusable design pattern for a For Agents page |
+| [MCP-GUIDE.md](MCP-GUIDE.md) | Connect an MCP client, discover tools and inspect evidence |
 | [API-GUIDE.md](API-GUIDE.md) | Endpoints, filters, pagination, response handling and provenance |
 | [AGENT-GUIDE.md](AGENT-GUIDE.md) | Search and citation workflows for AI applications |
 | [openapi.json](openapi.json) | Unmodified snapshot of the server's OpenAPI 3.0.3 description |
@@ -89,8 +106,10 @@ what makes feedback reproducible. We welcome reasoned criticism and collaboratio
 ## Use and attribution
 
 Name **TatSeek** and link the photo, artist or studio page behind each result.
-Preserve artist credit and price-source labels. Keep traffic modest: the provider
-asks for a few requests per second; these examples make single requests.
+Preserve artist credit and price-source labels. Keep traffic modest and follow
+the [current access limits](https://tatseek.com/for-ai-agents/). JSON search and
+filtered-list limits are documented as up to 60 per minute and 3,000 per day per
+client. The MCP server card states 60 requests per minute.
 
 Search, AI answers and citation are supported. Catalogue photos/data must not be
 used for training or fine-tuning models under the published provider policy.
@@ -98,8 +117,9 @@ Photographs belong to their artists and rights holders; public API access does
 not license the images. See [NOTICE.md](NOTICE.md) and the
 [live access policy](https://tatseek.com/for-ai-agents/#access).
 
-This repository documents the existing service. It does not distribute the website
-implementation, a photo dataset, a production SDK, or an MCP server.
+The JSON API and MCP server run on the hosted TatSeek service. This repository
+provides integration documentation and client examples. See the linked live
+documentation for current tools, schemas and usage conditions.
 
 [Explore the catalogue](https://tatseek.com/tattoo-catalog/) ·
 [Why TatSeek](https://tatseek.com/why-tatseek/) ·
