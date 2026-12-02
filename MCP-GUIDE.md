@@ -39,7 +39,7 @@ The client handles protocol negotiation and tool discovery. Check its connected-
 | `countries` | Discover geographic coverage and country information |
 | `stats` | Retrieve current catalogue counts |
 
-These 13 tools were returned by `tools/list` during verification. Let your client discover the current input schemas. JSON API parameters and MCP arguments have their own definitions, so check the relevant tool before composing arguments.
+The tools below were returned by `tools/list` during verification; the server adds tools over time, so call `tools/list` or read the [server card](https://tatseek.com/.well-known/mcp/server-card.json) for the current set. Let your client discover the current input schemas. JSON API parameters and MCP arguments have their own definitions, so check the relevant tool before composing arguments.
 
 ## First task
 
