@@ -9,6 +9,8 @@ and guidance on interpreting the results.
 
 **No API key. No sign-up. Read-only access through JSON, agent-readable pages and a hosted MCP server.**
 
+Start page on the site: [tatseek.com/developers](https://tatseek.com/developers/).
+
 ## Try a real search
 
 ```sh
@@ -33,8 +35,12 @@ In Claude Code, the published setup command is:
 claude mcp add --transport http tatseek https://tatseek.com/mcp
 ```
 
-[Read the MCP guide](MCP-GUIDE.md) for the 13 discovered tools, small requests,
-evidence checks and citation workflows.
+The server is listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.tatseek%2Ftatseek)
+as `com.tatseek/tatseek` ([registry record](https://registry.modelcontextprotocol.io/v0/servers/com.tatseek%2Ftatseek/versions/latest)).
+
+[Read the MCP guide](MCP-GUIDE.md) for tool discovery, small requests,
+evidence checks and citation workflows. The current tool list is in the
+[server card](https://tatseek.com/.well-known/mcp/server-card.json).
 
 For an example of how to document your own site for AI assistants, read
 [Designing a useful For Agents page](AGENT-READY-PAGES.md).
@@ -89,6 +95,7 @@ your use case.
 | [openapi.json](openapi.json) | Unmodified snapshot of the server's OpenAPI 3.0.3 description |
 | [SOURCE.json](SOURCE.json) | Snapshot provenance and verification date |
 | [Filter and result interpretation](API-GUIDE.md) | Use TatSeek filters and interpret composition, confidence and provenance |
+| [For developers](https://tatseek.com/developers/) | Start page on tatseek.com: API, MCP and this repository |
 | [Live API guide](https://tatseek.com/for-ai-agents/) | Current provider documentation |
 
 The server's schema describes request parameters; many response bodies are only
