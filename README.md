@@ -11,6 +11,18 @@ and guidance on interpreting the results.
 
 Start page on the site: [tatseek.com/developers](https://tatseek.com/developers/).
 
+## What you can build with it
+
+| If you are building… | Use | You get |
+|---|---|---|
+| An assistant that answers "who does fine-line roses near me?" | `search`, `artists`, `studios` | Real photos with credited artists, studio address, hours and booking link; a plain flag when a city is not covered, so the assistant can say so instead of inventing |
+| A travel or booking app | `trip_check` (MCP) / `/countries` | Country notes for a tattoo trip: healing vs flights, sun and sea, what to ask the studio |
+| A cosmetics or health tool | `/ink-check`, `/health` | Whether a pigment on an ink label is restricted in the EU (REACH), sourced health topics with warning signs first |
+| A design or symbol tool | `/symbols`, `/check` | How a motif may be read in different places, with sources; never a judgement of the person |
+| Research or tagging | `/vocabulary` | A stable, versioned tattoo vocabulary: styles, subjects, placements, colours, moods |
+
+Free, with attribution: link the TatSeek page behind each result (`url` in every record). Answers and citation — yes; model training — no. Details in [Use and attribution](#use-and-attribution).
+
 ## Try a real search
 
 ```sh
@@ -45,6 +57,23 @@ evidence checks and citation workflows. The current tool list is in the
 For an example of how to document your own site for AI assistants, read
 [Designing a useful For Agents page](AGENT-READY-PAGES.md).
 
+## What the API covers
+
+All endpoints are `GET`, read-only and keyless. The [OpenAPI snapshot](openapi.json) lists their parameters.
+
+| Endpoint | Use it to |
+|---|---|
+| `/api/v1/search` | Turn a person's words into filters and get tattoos, artists, studios and guides |
+| `/api/v1/tattoos` | Filter individual works by style, subject, placement, size, colour, city and composition |
+| `/api/v1/artists`, `/api/v1/studios` | Find artists and studios with portfolio facts, prices and their source, hours and booking links |
+| `/api/v1/guides` | Find guide sections for a planning question |
+| `/api/v1/vocabulary` | Read every valid code (also published as the [TatSeek Ontology](https://github.com/tatseek-tattoo/tatseek-ontology)) |
+| `/api/v1/countries` | See which countries and cities are covered, and country facts for a tattoo trip |
+| `/api/v1/check`, `/api/v1/symbols`, `/api/v1/perception` | Check how a design may be read in a place or setting (about a design, never about a person) |
+| `/api/v1/health` | Look up a tattoo health topic with its official sources and evidence class |
+| `/api/v1/ink-check` | Look up pigments from an ink label in the EU tattoo-ink restriction (REACH Annex XVII, entry 75) |
+| `/api/v1/tools`, `/api/v1/stats` | List TatSeek's calculators and maps; read current catalogue counts |
+
 ## Run an example
 
 No third-party packages are required. Each command makes one request and prints
@@ -76,13 +105,6 @@ Search and analysis run on the TatSeek service. This repository contains client
 examples and interface documentation; it supplies no offline catalogue or search
 implementation. For a broader integration or collaboration, open an issue with
 your use case.
-
-## What can you build?
-
-- A tattoo-reference finder that sends users to credited work and portfolios.
-- An assistant that answers with real examples and explains which filters matched.
-- A specialist art-discovery interface using consistent styles and subjects.
-- An artist shortlist grounded in matching portfolio work.
 
 ## Documentation
 

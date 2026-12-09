@@ -37,9 +37,15 @@ The client handles protocol negotiation and tool discovery. Check its connected-
 | `body_map` | Read typical placement information |
 | `guides` | Retrieve guide sections for a question |
 | `countries` | Discover geographic coverage and country information |
+| `trip_check` | Check a tattoo plan against a destination country's notes |
+| `health_check` | Look up a tattoo health topic with its official sources |
+| `check_ink_label` | Look up pigments from an ink label in the EU tattoo-ink restriction |
+| `search_by_image` | Find similar catalogue work for an image URL |
+| `show_tattoos` | Show a small set of works as cards in clients that support MCP Apps |
+| `changes` | List what was added or changed since a date |
 | `stats` | Retrieve current catalogue counts |
 
-The tools below were returned by `tools/list` during verification; the server adds tools over time, so call `tools/list` or read the [server card](https://tatseek.com/.well-known/mcp/server-card.json) for the current set. Let your client discover the current input schemas. JSON API parameters and MCP arguments have their own definitions, so check the relevant tool before composing arguments.
+The tools below were returned by `tools/list` on 10 December 2026; the server adds tools over time, so call `tools/list` or read the [server card](https://tatseek.com/.well-known/mcp/server-card.json) for the current set. Let your client discover the current input schemas. JSON API parameters and MCP arguments have their own definitions, so check the relevant tool before composing arguments.
 
 ## First task
 

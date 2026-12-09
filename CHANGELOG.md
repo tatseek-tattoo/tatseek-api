@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-10 — Snapshot refresh
+
+- Refreshed `openapi.json` from the live schema: 14 paths (was 7). New since the
+  first snapshot: `/check`, `/symbols`, `/perception`, `/countries`, `/tools`,
+  `/health`, `/ink-check`.
+- `SOURCE.json` records the new digest, date and the list of paths.
+- README: a table of what each endpoint is for.
+- MCP guide: the tool table now matches `tools/list` on 10 December 2026.
+
+This documents the existing hosted service; it is not a new API version.
+
 ## 2026-11-02 — Initial public documentation
 
 - Published the live OpenAPI 3.0.3 source snapshot (API version 1.0).
