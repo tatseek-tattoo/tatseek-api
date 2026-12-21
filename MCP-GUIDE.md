@@ -12,8 +12,11 @@ TatSeek provides a hosted Model Context Protocol server for finding real tattoo 
 | Operations | Read-only catalogue and guidance tools |
 | Discovery | [Server card](https://tatseek.com/.well-known/mcp/server-card.json) |
 | Current instructions | [For AI Agents](https://tatseek.com/for-ai-agents/) |
+| Directories | [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.tatseek%2Ftatseek) (`com.tatseek/tatseek`) · [Claude connector directory](https://claude.ai/directory/tatseek) |
 
-Add the endpoint to an MCP client that supports Streamable HTTP. The TatSeek documentation provides this Claude Code command:
+In Claude (web, desktop or mobile), the simplest way is the [Claude connector directory](https://claude.ai/directory/tatseek): open it and press Add.
+
+In any other client, add the endpoint to an MCP client that supports Streamable HTTP. The TatSeek documentation provides this Claude Code command:
 
 ```sh
 claude mcp add --transport http tatseek https://tatseek.com/mcp

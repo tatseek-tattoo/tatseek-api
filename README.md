@@ -41,6 +41,10 @@ Check `understood.dropped` before describing a result as an exact match.
 ## Connect through MCP
 
 TatSeek also provides a hosted Streamable HTTP MCP server at `https://tatseek.com/mcp`.
+
+**In Claude** (web, desktop or mobile): open [TatSeek in the Claude connector directory](https://claude.ai/directory/tatseek)
+and press Add. No setup, no sign-in, no key.
+
 In Claude Code, the published setup command is:
 
 ```sh
@@ -48,7 +52,8 @@ claude mcp add --transport http tatseek https://tatseek.com/mcp
 ```
 
 The server is listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.tatseek%2Ftatseek)
-as `com.tatseek/tatseek` ([registry record](https://registry.modelcontextprotocol.io/v0/servers/com.tatseek%2Ftatseek/versions/latest)).
+as `com.tatseek/tatseek` ([registry record](https://registry.modelcontextprotocol.io/v0/servers/com.tatseek%2Ftatseek/versions/latest))
+and in the [Claude connector directory](https://claude.ai/directory/tatseek).
 
 [Read the MCP guide](MCP-GUIDE.md) for tool discovery, small requests,
 evidence checks and citation workflows. The current tool list is in the

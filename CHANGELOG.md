@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Claude connector directory
+
+- TatSeek is listed in the [Claude connector directory](https://claude.ai/directory/tatseek):
+  Claude users can add the MCP server in one click. README and MCP guide say so.
+- The hosted server and its tools are unchanged.
+
 ## 2026-12-10 — Snapshot refresh
 
 - Refreshed `openapi.json` from the live schema: 14 paths (was 7). New since the
