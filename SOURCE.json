@@ -1,8 +1,8 @@
 {
-  "checked_date": "2026-12-10",
+  "checked_date": "2026-12-25",
   "checked_timezone": "UTC",
   "schema_source": "https://tatseek.com/api/v1/openapi",
-  "schema_sha256": "162fd916505d9f7f585cae445a2b64452fa76d2f28a3b0ca7a09861f3ffe0b8b",
+  "schema_sha256": "a57c9884f0079b511782a5174f06ee6d959f982a1d249db78801f989847fab46",
   "schema_copy": "Unmodified response bytes",
   "declared_api_version": "1.0",
   "openapi_format": "3.0.3",
@@ -20,6 +20,11 @@
     "/tools",
     "/ink-check",
     "/health",
+    "/changes",
+    "/similar",
+    "/sections",
+    "/trip",
+    "/ink",
     "/perception"
   ],
   "mcp_server": "https://tatseek.com/mcp",

@@ -16,7 +16,7 @@ Start page on the site: [tatseek.com/developers](https://tatseek.com/developers/
 | If you are building… | Use | You get |
 |---|---|---|
 | An assistant that answers "who does fine-line roses near me?" | `search`, `artists`, `studios` | Real photos with credited artists, studio address, hours and booking link; a plain flag when a city is not covered, so the assistant can say so instead of inventing |
-| A travel or booking app | `trip_check` (MCP) / `/countries` | Country notes for a tattoo trip: healing vs flights, sun and sea, what to ask the studio |
+| A travel or booking app | `/trip`, `/countries` or `trip_check` (MCP) | Country notes for a tattoo trip: healing vs flights, sun and sea, what to ask the studio |
 | A cosmetics or health tool | `/ink-check`, `/health` | Whether a pigment on an ink label is restricted in the EU (REACH), sourced health topics with warning signs first |
 | A design or symbol tool | `/symbols`, `/check` | How a motif may be read in different places, with sources; never a judgement of the person |
 | Research or tagging | `/vocabulary` | A stable, versioned tattoo vocabulary: styles, subjects, placements, colours, moods |
@@ -77,6 +77,11 @@ All endpoints are `GET`, read-only and keyless. The [OpenAPI snapshot](openapi.j
 | `/api/v1/check`, `/api/v1/symbols`, `/api/v1/perception` | Check how a design may be read in a place or setting (about a design, never about a person) |
 | `/api/v1/health` | Look up a tattoo health topic with its official sources and evidence class |
 | `/api/v1/ink-check` | Look up pigments from an ink label in the EU tattoo-ink restriction (REACH Annex XVII, entry 75) |
+| `/api/v1/ink` | Short address of the ink-label check |
+| `/api/v1/similar` | Find real tattoos like a picture you describe in words (the picture itself is never sent) |
+| `/api/v1/trip` | Check a tattoo trip: country, moment of the trip and water, with one piece of advice per row |
+| `/api/v1/changes` | See what was added, edited or re-checked since a date, including text pages |
+| `/api/v1/sections` | Read what each TatSeek section is for and what it does not do |
 | `/api/v1/tools`, `/api/v1/stats` | List TatSeek's calculators and maps; read current catalogue counts |
 
 ## Run an example
@@ -101,6 +106,18 @@ node example.mjs --composition
 This asks for scanned Realism portraits with at least 50% estimated visual share
 and the strict `high` confidence filter. It demonstrates how to distinguish a main
 subject from a small detail. Results and counts change with the live catalogue.
+
+### If you get 406 or 403
+
+- **406**: the host's firewall refuses the default User-Agent of `python-requests`,
+  `urllib` and Go's `net/http`, also when that name is part of a longer one. Send
+  the name of your project instead; the examples here do.
+  ```python
+  requests.get(url, headers={"User-Agent": "my-tattoo-app/1.0"})
+  ```
+- **403 or a browser check**: a client that looks like an ordinary browser may be
+  refused when it combines three or more parameters. Put the request in `q` in plain
+  words, keep to two parameters, or use the MCP server.
 
 ## Integrate with the hosted service
 
@@ -157,4 +174,6 @@ documentation for current tools, schemas and usage conditions.
 
 [Explore the catalogue](https://tatseek.com/tattoo-catalog/) ·
 [Why TatSeek](https://tatseek.com/why-tatseek/) ·
-[Tattoo guides](https://tatseek.com/tattoo-guides/)
+[Tattoo guides](https://tatseek.com/tattoo-guides/) ·
+[How prices are calculated](https://tatseek.com/how-prices-are-calculated/) ·
+[How search works](https://tatseek.com/how-search-works/)

@@ -1,6 +1,7 @@
 # API integration guide
 
-Verified against the public service on **2 November 2026** (Asia/Almaty).
+First verified against the public service on 2 November 2026; endpoints, budget
+and access notes updated on **25 December 2026**.
 The hosted API is the current source of truth; this repository contains dated
 documentation snapshots, not a promise of immutable catalogue contents or uptime.
 
@@ -26,6 +27,10 @@ application can use the JSON API directly.
 | `/studios` | Studios and their context; one studio with `studio` | `q`, filters, `studio` |
 | `/guides` | Relevant guide sections with destination links | `q` |
 | `/vocabulary` | Valid filter codes and explanatory notes | none |
+| `/similar` | Tattoos like a picture you describe in words | `subjects`, `styles`, `placement`, `color`, `mood`, `size`, `city`, `limit` |
+| `/trip` | Tattoo trip check: rows with a status and one piece of advice; `not_checked` is not a clearance | `country`, `when`, `water`, `q` |
+| `/changes` | What was added, edited or re-checked since a time | `since`, `types`, `limit` |
+| `/sections` | What each TatSeek section is for and does not do | `id` |
 | `/stats` | Live catalogue counts | none |
 
 See [openapi.json](openapi.json) for parameters per endpoint. Do not assume every
@@ -115,11 +120,17 @@ permanent test fixtures: records can be corrected or removed.
 2. Preserve available `artist` and `studio` names and their page URLs.
 3. Explain the match and any relaxed filters.
 4. If displaying a price, preserve the currency, range and source label. An
-   estimate is not a studio quote. `/artists` budget is in the studio currency;
-   do not compare different currencies as if they were all USD.
+   estimate is not a studio quote. Prices are in the studio currency, while
+   `budget` on `/artists` is in US dollars (converted at the day's European
+   Central Bank rate) and is compared with the starting price of a medium piece.
+   [How prices are calculated](https://tatseek.com/how-prices-are-calculated/)
 5. If displaying a studio rating, keep its source and recorded date. It is not
    a rating created by TatSeek.
-6. Preserve relevant content warnings. Do not fetch or redistribute image files
+6. Preserve relevant content warnings. A tattoo record has `content_levels`: three
+   separate 1–5 scales for the body in the photo, nudity in the artwork and violence
+   in the artwork. A `null` level means not rated yet, never "1".
+   [What the levels mean](https://tatseek.com/content-standards/#levels)
+7. Do not fetch or redistribute image files
    just to demonstrate an API client.
 
 Nullable or omitted properties must be handled. `healed: null` does not mean
@@ -131,6 +142,9 @@ and explanatory notes rather than inventing a universal missing-value rule.
 
 Set a timeout and check HTTP status and JSON parsing. Network failures and empty
 results are different conditions. Do not turn an error into a fabricated match.
+Send a User-Agent with the name of your project: the host answers 406 to the default
+names of `python-requests`, `urllib` and Go's `net/http`. A client that looks like an
+ordinary browser may get 403 when it combines three or more parameters.
 On HTTP 429, honor `Retry-After` if supplied and back off; do not hammer the API.
 The provider asks for only a few requests per second; no SLA or numeric quota is
 promised here. Cache small reference vocabularies responsibly and refresh them
