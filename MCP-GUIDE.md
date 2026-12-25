@@ -96,7 +96,7 @@ Use `guides` to retrieve relevant sections and `body_map` when typical placement
 
 Start with a small limit and request the sections the task needs through `include`. For the `search` tool, `refine=true` requests narrowing and widening links. Open full records when detail becomes relevant.
 
-If your client is written in Python or Go, send your own User-Agent: the host answers 406 to the default names of `python-requests`, `urllib` and Go's `net/http`.
+Clients that send the default User-Agent of `python-requests`, `urllib` or Go's `net/http` are accepted since 25 December 2026; before that they got HTTP 406.
 
 The server card states a limit of 60 requests per minute. Follow the server’s current limits and response instructions. If you use the JSON API alongside MCP, consult its own rate-limit and pagination documentation. [Live operational guide](https://tatseek.com/for-ai-agents/)
 

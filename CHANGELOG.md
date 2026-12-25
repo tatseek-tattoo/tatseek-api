@@ -6,8 +6,9 @@
   `/sections` and `/ink`, a short address of `/ink-check`.
 - Corrected: `budget` on `/artists` is in US dollars. The guide and the schema said
   "studio currency"; the service itself has not changed.
-- README and guides explain HTTP 406 (default User-Agent of `python-requests`,
-  `urllib`, Go) and 403 (browser-like clients with three or more parameters).
+- The API, the MCP server and the agent pages now accept the default User-Agent of
+  `python-requests`, `urllib` and Go's `net/http`. They used to get HTTP 406.
+- README and guides explain the remaining 406 (a bare `Mozilla/5.0`) and 403 (browser-like clients with three or more parameters).
 - API guide: `content_levels`, three 1–5 scales on every tattoo record.
 - Links to [how prices are calculated](https://tatseek.com/how-prices-are-calculated/)
   and [how search works](https://tatseek.com/how-search-works/).

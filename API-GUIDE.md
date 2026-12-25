@@ -142,8 +142,7 @@ and explanatory notes rather than inventing a universal missing-value rule.
 
 Set a timeout and check HTTP status and JSON parsing. Network failures and empty
 results are different conditions. Do not turn an error into a fabricated match.
-Send a User-Agent with the name of your project: the host answers 406 to the default
-names of `python-requests`, `urllib` and Go's `net/http`. A client that looks like an
+Send a User-Agent with the name of your project; a bare `Mozilla/5.0` gets 406. A client that looks like an
 ordinary browser may get 403 when it combines three or more parameters.
 On HTTP 429, honor `Retry-After` if supplied and back off; do not hammer the API.
 The provider asks for only a few requests per second; no SLA or numeric quota is

@@ -109,9 +109,10 @@ subject from a small detail. Results and counts change with the live catalogue.
 
 ### If you get 406 or 403
 
-- **406**: the host's firewall refuses the default User-Agent of `python-requests`,
-  `urllib` and Go's `net/http`, also when that name is part of a longer one. Send
-  the name of your project instead; the examples here do.
+- **406**: the host's firewall refuses a bare `Mozilla/5.0`. The default names of
+  `python-requests`, `urllib` and Go's `net/http` work on the API, the MCP server and
+  the agent pages, but not on the pages for people. Sending the name of your project
+  is still the best habit; the examples here do.
   ```python
   requests.get(url, headers={"User-Agent": "my-tattoo-app/1.0"})
   ```
